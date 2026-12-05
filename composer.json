@@ -27,10 +27,5 @@
             "block-insecure": false
         },
         "preferred-install": "dist"
-    },
-    "extra": {
-        "branch-alias": {
-            "dev-master": "2.3-dev"
-        }
     }
 }

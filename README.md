@@ -1,4 +1,4 @@
-Factory Muffin Faker 2.3
+Factory Muffin Faker 3.0
 ========================
 
 [![Build Status](https://img.shields.io/github/actions/workflow/status/thephpleague/factory-muffin-faker/tests.yml?label=Tests&style=flat-square)](https://github.com/thephpleague/factory-muffin-faker/actions?query=workflow%3ATests)
@@ -15,11 +15,11 @@ Note that this library does not actually require Factory Muffin in order to work
 
 [PHP](https://php.net) 5.4-8.3 and [Composer](https://getcomposer.org) are required.
 
-In your composer.json, simply add `"league/factory-muffin-faker": "^2.3"` to your `"require-dev"` section:
+In your composer.json, simply add `"league/factory-muffin-faker": "^3.0"` to your `"require-dev"` section:
 ```json
 {
     "require-dev": {
-        "league/factory-muffin-faker": "^2.3"
+        "league/factory-muffin-faker": "^3.0"
     }
 }
 ```
