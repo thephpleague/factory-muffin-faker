@@ -69,17 +69,6 @@ class Facade
      */
     public static function __callStatic($method, $arguments)
     {
-        switch (count($arguments)) {
-            case 0:
-                return self::instance()->$method();
-            case 1:
-                return self::instance()->$method($arguments[0]);
-            case 2:
-                return self::instance()->$method($arguments[0], $arguments[1]);
-            case 3:
-                return self::instance()->$method($arguments[0], $arguments[1], $arguments[2]);
-            default:
-                return call_user_func_array([self::instance(), $method], $arguments);
-        }
+        return call_user_func_array([self::instance(), $method], $arguments);
     }
 }
