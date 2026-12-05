@@ -37,7 +37,7 @@ Factory Muffin Faker is a wrapper around [Faker](https://github.com/FakerPHP/Fak
 
 ## Security
 
-If you discover a security vulnerability within this package, please send an email to Graham Campbell at graham@alt-three.com. All security vulnerabilities will be promptly addressed. You may view our full security policy [here](https://github.com/thephpleague/factory-muffin-faker/security/policy).
+If you discover a security vulnerability within this package, please send an email to Graham Campbell at hello@gjcampbell.co.uk. All security vulnerabilities will be promptly addressed. You may view our full security policy [here](https://github.com/thephpleague/factory-muffin-faker/security/policy).
 
 
 ## License
