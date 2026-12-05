@@ -32,7 +32,7 @@ class FakerTest extends TestCase
 
     public function testProviders()
     {
-        $this->assertTrue(is_array($array = Faker::getProviders()));
+        $this->assertIsArray($array = Faker::getProviders());
         $this->assertSame(Faker::getGenerator(), Faker::addProvider($array[0])->getGenerator());
     }
 
@@ -40,7 +40,7 @@ class FakerTest extends TestCase
     {
         $this->assertInstanceOf('Closure', Faker::format('foo'));
         $this->assertInstanceOf('Closure', $sentence = Faker::word());
-        $this->assertTrue(is_string($sentence()));
+        $this->assertIsString($sentence());
         $formatter = Faker::getFormatter('numberBetween');
         $this->assertSame(5, $formatter(5, 5));
     }
