@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of Factory Muffin Faker.
  *
@@ -25,9 +27,9 @@ class Facade
     /**
      * The underlying faker instance.
      *
-     * @var \League\FactoryMuffin\Faker\Faker
+     * @var \League\FactoryMuffin\Faker\Faker|null
      */
-    private static $instance;
+    private static ?Faker $instance = null;
 
     /**
      * Get the underlying faker instance.
@@ -36,9 +38,9 @@ class Facade
      *
      * @return \League\FactoryMuffin\Faker\Faker
      */
-    public static function instance()
+    public static function instance(): Faker
     {
-        if (!self::$instance) {
+        if (self::$instance === null) {
             self::$instance = new Faker();
         }
 
@@ -50,7 +52,7 @@ class Facade
      *
      * @return \League\FactoryMuffin\Faker\Faker
      */
-    public static function reset()
+    public static function reset(): Faker
     {
         self::$instance = null;
 
@@ -67,8 +69,8 @@ class Facade
      *
      * @return mixed
      */
-    public static function __callStatic($method, $arguments)
+    public static function __callStatic(string $method, array $arguments)
     {
-        return call_user_func_array([self::instance(), $method], $arguments);
+        return self::instance()->$method(...$arguments);
     }
 }
