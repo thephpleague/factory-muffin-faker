@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of Factory Muffin Faker.
  *
@@ -11,6 +13,7 @@
 
 namespace League\FactoryMuffin\Faker;
 
+use Closure;
 use Faker\Factory;
 
 /**
@@ -28,7 +31,7 @@ class Faker
     /**
      * The generator instance.
      *
-     * @var \Faker\Generator
+     * @var \Faker\Generator|\Faker\UniqueGenerator|\Faker\ChanceGenerator|null
      */
     private $generator;
 
@@ -37,12 +40,12 @@ class Faker
      *
      * @var string
      */
-    private $locale = 'en_EN';
+    private string $locale = 'en_EN';
 
     /**
      * Create a new faker instance.
      *
-     * @param \Faker\Generator|null $generator The generator instance.
+     * @param \Faker\Generator|\Faker\UniqueGenerator|\Faker\ChanceGenerator|null $generator The generator instance.
      *
      * @return void
      */
@@ -58,7 +61,7 @@ class Faker
      *
      * @return \League\FactoryMuffin\Faker\Faker
      */
-    public function setLocale($local)
+    public function setLocale(string $local): self
     {
         $this->locale = $local;
 
@@ -70,11 +73,11 @@ class Faker
     /**
      * Get the generator instance.
      *
-     * @return \Faker\Generator
+     * @return \Faker\Generator|\Faker\UniqueGenerator|\Faker\ChanceGenerator
      */
     public function getGenerator()
     {
-        if (!$this->generator) {
+        if ($this->generator === null) {
             $this->generator = Factory::create($this->locale);
         }
 
@@ -88,7 +91,7 @@ class Faker
      *
      * @return \League\FactoryMuffin\Faker\Faker
      */
-    public function addProvider($provider)
+    public function addProvider($provider): self
     {
         $this->getGenerator()->addProvider($provider);
 
@@ -100,7 +103,7 @@ class Faker
      *
      * @return \Faker\Provider\Base[]
      */
-    public function getProviders()
+    public function getProviders(): array
     {
         return $this->getGenerator()->getProviders();
     }
@@ -113,7 +116,7 @@ class Faker
      *
      * @return \Closure
      */
-    public function format($formatter, array $arguments = [])
+    public function format(string $formatter, array $arguments = []): Closure
     {
         $generator = $this->getGenerator();
 
@@ -127,9 +130,9 @@ class Faker
      *
      * @param string $formatter The formatter.
      *
-     * @return \Closure
+     * @return callable
      */
-    public function getFormatter($formatter)
+    public function getFormatter(string $formatter): callable
     {
         return $this->getGenerator()->getFormatter($formatter);
     }
@@ -142,7 +145,7 @@ class Faker
      *
      * @return \League\FactoryMuffin\Faker\Faker
      */
-    public function unique($reset = false, $maxRetries = 10000)
+    public function unique(bool $reset = false, int $maxRetries = 10000): self
     {
         return new static($this->getGenerator()->unique($reset, $maxRetries));
     }
@@ -155,7 +158,7 @@ class Faker
      *
      * @return \League\FactoryMuffin\Faker\Faker
      */
-    public function optional($weight = 0.5, $default = null)
+    public function optional(float $weight = 0.5, $default = null): self
     {
         return new static($this->getGenerator()->optional($weight, $default));
     }
@@ -168,7 +171,7 @@ class Faker
      *
      * @return \Closure
      */
-    public function __call($method, $arguments)
+    public function __call(string $method, array $arguments): Closure
     {
         return $this->format($method, $arguments);
     }
