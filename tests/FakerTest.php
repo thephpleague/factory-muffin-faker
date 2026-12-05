@@ -45,6 +45,13 @@ class FakerTest extends TestCase
         $this->assertSame(5, $formatter(5, 5));
     }
 
+    public function testNamedArguments()
+    {
+        $result = call_user_func_array(['League\FactoryMuffin\Faker\Facade', 'numberBetween'], ['int1' => 42, 'int2' => 42]);
+
+        $this->assertSame(42, $result());
+    }
+
     public function testUnique()
     {
         $unique = Faker::unique(false, 5);
