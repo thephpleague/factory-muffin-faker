@@ -35,8 +35,6 @@ class Faker
 
     /**
      * The faker localization.
-     *
-     * @var string
      */
     private string $locale = Factory::DEFAULT_LOCALE;
 
@@ -56,8 +54,6 @@ class Faker
      * Set the locale.
      *
      * @param string $locale The locale.
-     *
-     * @return \League\FactoryMuffin\Faker\Faker
      */
     public function setLocale(string $locale): self
     {
@@ -86,8 +82,6 @@ class Faker
      * Add a provider.
      *
      * @param \Faker\Provider\Base $provider The provider instance.
-     *
-     * @return \League\FactoryMuffin\Faker\Faker
      */
     public function addProvider($provider): self
     {
@@ -111,8 +105,6 @@ class Faker
      *
      * @param string $formatter The formatter.
      * @param array  $arguments The arguments.
-     *
-     * @return \Closure
      */
     public function format(string $formatter, array $arguments = []): Closure
     {
@@ -127,8 +119,6 @@ class Faker
      * Get a formatter.
      *
      * @param string $formatter The formatter.
-     *
-     * @return callable
      */
     public function getFormatter(string $formatter): callable
     {
@@ -140,8 +130,6 @@ class Faker
      *
      * @param bool $reset      Should we reset the unique tracker?
      * @param int  $maxRetries How many times should we retry?
-     *
-     * @return \League\FactoryMuffin\Faker\Faker
      */
     public function unique(bool $reset = false, int $maxRetries = 10000): self
     {
@@ -153,8 +141,6 @@ class Faker
      *
      * @param float $weight  The probability of not receiving the default value.
      * @param mixed $default The default item.
-     *
-     * @return \League\FactoryMuffin\Faker\Faker
      */
     public function optional(float $weight = 0.5, $default = null): self
     {
@@ -166,8 +152,6 @@ class Faker
      *
      * @param string $method    The method name.
      * @param array  $arguments The arguments.
-     *
-     * @return \Closure
      */
     public function __call(string $method, array $arguments): Closure
     {

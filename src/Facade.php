@@ -24,8 +24,6 @@ class Facade
 {
     /**
      * The underlying faker instance.
-     *
-     * @var \League\FactoryMuffin\Faker\Faker|null
      */
     private static ?Faker $instance = null;
 
@@ -33,8 +31,6 @@ class Facade
      * Get the underlying faker instance.
      *
      * We'll always cache the instance and reuse it.
-     *
-     * @return \League\FactoryMuffin\Faker\Faker
      */
     public static function instance(): Faker
     {
@@ -47,8 +43,6 @@ class Facade
 
     /**
      * Reset the underlying faker instance.
-     *
-     * @return \League\FactoryMuffin\Faker\Faker
      */
     public static function reset(): Faker
     {
