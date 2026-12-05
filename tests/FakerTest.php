@@ -14,8 +14,6 @@ use PHPUnit\Framework\TestCase;
 
 /**
  * This is the faker test class.
- *
- * @author Graham Campbell <graham@alt-three.com>
  */
 class FakerTest extends TestCase
 {

@@ -19,8 +19,6 @@ namespace League\FactoryMuffin\Faker;
  * This class dynamically proxies static method calls to the underlying faker.
  *
  * @see League\FactoryMuffin\Faker\Faker
- *
- * @author Graham Campbell <graham@alt-three.com>
  */
 class Facade
 {
