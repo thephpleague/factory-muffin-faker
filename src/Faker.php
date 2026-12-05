@@ -23,8 +23,6 @@ use Faker\Factory;
  * the provided facade. The only time where you should be directly calling
  * methods here should be when you're using method chaining after initially
  * using the facade.
- *
- * @author Graham Campbell <graham@alt-three.com>
  */
 class Faker
 {
