@@ -40,7 +40,7 @@ class Faker
      *
      * @var string
      */
-    private string $locale = 'en_EN';
+    private string $locale = Factory::DEFAULT_LOCALE;
 
     /**
      * Create a new faker instance.
@@ -57,13 +57,13 @@ class Faker
     /**
      * Set the locale.
      *
-     * @param string $local The locale.
+     * @param string $locale The locale.
      *
      * @return \League\FactoryMuffin\Faker\Faker
      */
-    public function setLocale(string $local): self
+    public function setLocale(string $locale): self
     {
-        $this->locale = $local;
+        $this->locale = $locale;
 
         $this->generator = null;
 
