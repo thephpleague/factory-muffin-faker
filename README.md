@@ -13,7 +13,7 @@ Note that this library does not actually require Factory Muffin in order to work
 
 ## Installing
 
-[PHP](https://php.net) 5.4+ and [Composer](https://getcomposer.org) are required.
+[PHP](https://php.net) 5.4-8.3 and [Composer](https://getcomposer.org) are required.
 
 In your composer.json, simply add `"league/factory-muffin-faker": "^2.3"` to your `"require-dev"` section:
 ```json
